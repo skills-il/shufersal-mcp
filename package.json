@@ -1,10 +1,13 @@
 {
-  "name": "mcp-server-shufersal",
-  "version": "0.0.1",
-  "description": "MCP server for shufersal automation using Puppeteer",
+  "name": "@skills-il/shufersal-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Shufersal automation via Puppeteer (fork of matipojo/shufersal-mcp, published to npm by Agent Skills Israel)",
   "license": "MIT",
-  "author": "Mati Horowitz",
-  "authorUrl": "https://github.com/matipojo",
+  "author": "Mati Horowitz (original), Agent Skills Israel (fork)",
+  "contributors": [
+    "Mati Horowitz <https://github.com/matipojo> (original author)",
+    "Agent Skills Israel <alex@agentskills.co.il> (https://agentskills.co.il)"
+  ],
   "type": "module",
   "bin": {
     "shufersal-mcp": "dist/index.js"
@@ -12,12 +15,29 @@
   "files": [
     "dist"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/skills-il/shufersal-mcp.git"
+  },
+  "homepage": "https://agentskills.co.il/he/mcp/shufersal",
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsc && shx chmod +x dist/*.js",
     "watch": "tsc --watch",
     "lint": "eslint . --ext .ts",
-    "lint:fix": "eslint . --ext .ts --fix"
+    "lint:fix": "eslint . --ext .ts --fix",
+    "prepublishOnly": "npm run build"
   },
+  "keywords": [
+    "mcp",
+    "shufersal",
+    "grocery",
+    "israel",
+    "puppeteer",
+    "agent-skills"
+  ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.12.3",
     "puppeteer": "^24.10.1",

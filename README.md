@@ -1,5 +1,7 @@
 # Shufersal MCP Server
 
+> **This is a fork** of [matipojo/shufersal-mcp](https://github.com/matipojo/shufersal-mcp), published to npm as [`@skills-il/shufersal-mcp`](https://www.npmjs.com/package/@skills-il/shufersal-mcp) by [Agent Skills Israel](https://agentskills.co.il) so it can be installed with `npx -y @skills-il/shufersal-mcp`. The upstream repo never published to npm, so users hit a 404 when following the documented install. We opened [matipojo/shufersal-mcp#4](https://github.com/matipojo/shufersal-mcp/issues/4) about this and got no response after ~4 weeks. All credit for the original implementation goes to [@matipojo](https://github.com/matipojo); we're happy to hand maintenance back upstream or contribute a PR if the original author wants to take over.
+
 A Model Context Protocol server that provides automated shopping capabilities for the Shufersal website using Puppeteer. This server enables LLMs to interact with Shufersal's online shopping platform, search for products, create shopping lists, and add items to your cart.
 
 ## Key Features
