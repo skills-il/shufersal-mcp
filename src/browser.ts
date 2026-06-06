@@ -117,3 +117,19 @@ export async function executeScript<T = unknown, TArgs extends readonly unknown[
 
     return { result, logs: logs || [] };
 }
+
+/**
+ * Checks whether the current browser session is logged in to Shufersal
+ */
+export async function isLoggedIn(): Promise<boolean> {
+    const page = await ensureBrowser();
+    // Use Puppeteer's page.cookies() to read HttpOnly cookies too
+    const cookies = await page.cookies();
+    const authCookieNames = new Set(['miglogstorefrontRememberMe', 'accjwt', 'acceleratorSecureGUID']);
+    const hasAuthCookie = cookies.some(c => authCookieNames.has(c.name));
+    if (hasAuthCookie) return true;
+    // Fallback: DOM check
+    return page.evaluate(() =>
+        !!document.querySelector('.user-account-link, .account-greeting, [data-user-logged-in], .js-logout, .logout-link')
+    );
+}
