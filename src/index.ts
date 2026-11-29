@@ -10,6 +10,9 @@ import {
 	registerAddToShufersalCartTool
 } from "./tools/index.js";
 import { browserState } from "./browser.js";
+import { createRequire } from "node:module";
+
+const pkg = createRequire(import.meta.url)("../package.json") as { version: string };
 
 /**
  * Initialize and configure the MCP server
@@ -17,7 +20,7 @@ import { browserState } from "./browser.js";
 const server = new McpServer(
 	{
 		name: "shufersal-mcp-server",
-		version: "0.0.1",
+		version: pkg.version,
 	},
 	{
 		capabilities: {
@@ -57,7 +60,7 @@ async function runServer(): Promise<void> {
 
 // Graceful shutdown handling
 process.on("SIGINT", async () => {
-	console.log("\nShutting down gracefully...");
+	console.error("\nShutting down gracefully...");
 	if (browserState.browser) {
 		await browserState.browser.close();
 	}
@@ -65,7 +68,7 @@ process.on("SIGINT", async () => {
 });
 
 process.on("SIGTERM", async () => {
-	console.log("\nShutting down gracefully...");
+	console.error("\nShutting down gracefully...");
 	if (browserState.browser) {
 		await browserState.browser.close();
 	}

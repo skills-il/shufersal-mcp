@@ -60,51 +60,53 @@ The server provides access to:
 
 ## Configuration
 
-Here's the Claude Desktop configuration to use the Shufersal MCP server:
+Requires a desktop environment: the server launches a visible Chrome window through Puppeteer (`headless: false`), so it does not run on headless servers or containers. The first `npx` run downloads Puppeteer's Chrome.
+
+Claude Desktop configuration:
 
 ```json
 {
   "mcpServers": {
     "shufersal": {
-      "command": "node",
-      "args": ["<path/to/shufersal-mcp>/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "@skills-il/shufersal-mcp"]
     }
   }
 }
 ```
 
-With custrom user data directory:
+Optional environment variables (set them in the `env` block):
+
+| Variable | Default | Purpose |
+|----------|---------|---------|
+| `PUPPETEER_USER_DATA_DIR` | `./puppeteer-user-data` (relative to the directory the client starts the server in) | Chrome profile directory, where your Shufersal login is kept |
+| `SEARCH_ITEMS_LIMIT` | `15` | Maximum results returned by `search_shufersal` |
+
+Example with a fixed profile directory:
 
 ```json
 {
   "mcpServers": {
     "shufersal": {
-      "command": "node",
-      "args": ["<path/to/shufersal-mcp>/dist/index.js", "--user-data-dir=<path/to/custom/user/data>"],
+      "command": "npx",
+      "args": ["-y", "@skills-il/shufersal-mcp"],
+      "env": { "PUPPETEER_USER_DATA_DIR": "<path/to/custom/user/data>" }
     }
   }
 }
 ```
 
-Windows:
+Behaviour notes:
 
-```json
-
-{
-  "mcpServers": {
-    "shufersal": {
-      "command": "<path/to/node>",
-      "args": ["<path/to/shufersal-mcp>/dist/index.js"],
-    }
-  }
-}
-```
+- `read_webpage_content` returns an error (with the HTTP status) when the page answers with a non-2xx status, instead of converting the error page to markdown.
+- `search_shufersal` and `add_to_shufersal_cart` require `open_shufersal` first; the search request times out after 15 seconds.
+- If you close the Chrome window, the next tool call opens a new one.
 
 ## Security Notice
 
 **IMPORTANT**: This tool automates browser interactions with the Shufersal website and stores browser data locally. Please be aware:
 
-- Browser session data is stored in `./puppeteer-user-data/` (excluded from git)
+- Browser session data is stored in `PUPPETEER_USER_DATA_DIR` (default `./puppeteer-user-data/`, relative to the server's working directory)
 - If you log into Shufersal during first use, the tool will save your session data in the user data directory
 - Only use this tool with trusted MCP clients
 

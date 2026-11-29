@@ -25,7 +25,16 @@ export const registerOpenShufersalTool = (server: McpServer) => {
 				}
 
 				const page = await ensureBrowser();
-				await page.goto(CONFIG.SHUFERSAL_BASE_URL);
+				const response = await page.goto(CONFIG.SHUFERSAL_BASE_URL);
+				if (response && !response.ok()) {
+					return {
+						content: [{
+							type: "text",
+							text: `Failed to open Shufersal (${CONFIG.SHUFERSAL_BASE_URL}). HTTP status: ${response.status()}`,
+						}],
+						isError: true,
+					};
+				}
 
 				return {
 					content: [{

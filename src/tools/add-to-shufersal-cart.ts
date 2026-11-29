@@ -9,14 +9,23 @@ export const registerAddToShufersalCartTool = (server: McpServer) => {
             description: "Add a product to the shopping cart. Must be used after searching for the product.",
             inputSchema: {
                 product_id: z.string().describe("Product ID from search results"),
-                sellingMethod: z.string().describe("Selling method from search results"),
+                sellingMethod: z.string().describe("The sellingMethod.code value from search results, e.g. BY_UNIT (a string, not the whole object)"),
                 qty: z.number().min(1).describe("Quantity to add to cart"),
                 comment: z.string().optional().describe("Optional comment for the product"),
             }
         },
         async ({ product_id, sellingMethod, qty, comment }: { product_id: string, sellingMethod: string, qty: number, comment?: string }) => {
             try {
-                await ensureBrowser();
+                const page = await ensureBrowser();
+                if (!page.url().includes("shufersal")) {
+                    return {
+                        content: [{
+                            type: "text",
+                            text: "Please open the Shufersal website first using the 'open_shufersal' tool",
+                        }],
+                        isError: true,
+                    };
+                }
 
                 const addToCartFunction = async (runArgs: { product_id: string, sellingMethod: string, qty: number, comment?: string }) => {
                     const response = await window.ajaxCall("/cart/add", JSON.stringify({

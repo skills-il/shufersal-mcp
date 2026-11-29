@@ -28,7 +28,7 @@ export const registerSearchShufersalTool = (server: McpServer) => {
 					};
 				}
 
-				const searchFunction = async (runArgs: { query: string, baseUrl: string, searchLimit: number }) => {
+				const searchFunction = async (runArgs: { query: string, baseUrl: string, searchLimit: number, timeoutMs: number }) => {
 					const urlObject = new URL(`${runArgs.baseUrl}search/results`);
 					urlObject.searchParams.set("q", runArgs.query);
 					urlObject.searchParams.set("limit", runArgs.searchLimit.toString());
@@ -42,9 +42,13 @@ export const registerSearchShufersalTool = (server: McpServer) => {
 						referrerPolicy: "strict-origin-when-cross-origin",
 						method: "GET",
 						mode: "cors",
-						credentials: "include"
+						credentials: "include",
+						signal: AbortSignal.timeout(runArgs.timeoutMs)
 					});
 
+					if (!response.ok) {
+						return { __httpError: response.status };
+					}
 					return await response.json();
 				};
 
@@ -52,7 +56,18 @@ export const registerSearchShufersalTool = (server: McpServer) => {
 					query,
 					baseUrl: CONFIG.SHUFERSAL_BASE_URL,
 					searchLimit: CONFIG.SEARCH_ITEMS_LIMIT,
+					timeoutMs: CONFIG.REQUEST_TIMEOUT,
 				}]);
+				const httpError = (result.result as { __httpError?: number } | null)?.__httpError;
+				if (httpError) {
+					return {
+						content: [{
+							type: "text" as const,
+							text: `Shufersal search failed with HTTP status ${httpError}. Try open_shufersal again.`,
+						}],
+						isError: true,
+					};
+				}
 				const apiResponse = result.result as SearchApiResponse;
 
 				if (!apiResponse?.results) {

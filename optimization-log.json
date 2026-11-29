@@ -1,0 +1,22 @@
+{
+  "cycles": [
+    {
+      "version": "0.1.1",
+      "date": "2026-11-29",
+      "lessons": [
+        "read_webpage_content tested `response?.ok` (a Puppeteer method, so always truthy): 4xx/5xx pages were returned as content. Now `response && !response.ok()`; a null response (about:blank, hash change) still reads the page.",
+        "Same class elsewhere: open_shufersal ignored the goto status; now returns isError on non-2xx. search_shufersal's in-page fetch never checked response.ok (browser fetch, property is correct there) and had no timeout; now checks ok and uses AbortSignal.timeout(15000).",
+        "add_to_shufersal_cart now refuses with a clear message if open_shufersal was not called (window.ajaxCall only exists on the Shufersal site). Guard not live-tested: cart tool calls were blocked by policy for this session.",
+        "ensureBrowser relaunches when the user closed the Chrome window (browser.connected false or page closed); before, every tool failed until the server restarted.",
+        "Server version now read from package.json (was hardcoded 0.0.1).",
+        "README: removed a non-existent --user-data-dir CLI arg (the code reads PUPPETEER_USER_DATA_DIR), fixed invalid JSON examples (trailing commas), switched examples to npx, documented env vars and the desktop-Chrome requirement.",
+        "Deferred: add_to_shufersal_cart success is inferred from the response starting with '<div class'; not verified against the live site (state-changing, not run).",
+        "Deferred: DEFAULT_WAIT_TIMEOUT in config.ts is unused.",
+        "Deferred: headless:false means the server cannot run on headless hosts; consider an opt-in HEADLESS env var.",
+        "Deferred: MCP SDK pinned at 1.12.3 (meets >= 1.12.1); not bumped.",
+        "Review deferred: read_webpage_content reuses the shared logged-in page, so reading a recipe URL leaves Shufersal navigated away; use a separate page.",
+        "Fixed in review: read_webpage_content only accepts http(s); sellingMethod description names the .code string; shutdown logs go to stderr."
+      ]
+    }
+  ]
+}

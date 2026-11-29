@@ -1,6 +1,6 @@
 {
   "name": "@skills-il/shufersal-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for Shufersal automation via Puppeteer (fork of matipojo/shufersal-mcp, published to npm by Agent Skills Israel)",
   "license": "MIT",
   "author": "Mati Horowitz (original), Agent Skills Israel (fork)",

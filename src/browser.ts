@@ -56,7 +56,11 @@ export const browserState = new BrowserState();
  * Ensures browser is launched and returns the current page
  */
 export async function ensureBrowser(): Promise<Page> {
-    if (!browserState.browser) {
+    // Relaunch if the user closed the Chrome window (otherwise every tool fails forever).
+    if (!browserState.browser || !browserState.browser.connected || browserState.page?.isClosed()) {
+        if (browserState.browser?.connected) {
+            await browserState.browser.close().catch(() => undefined);
+        }
         const browser = await puppeteer.launch({
             args: ["--enable-save-password-bubble"],
             userDataDir: CONFIG.USER_DATA_DIR,

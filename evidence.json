@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0",
+  "claims": [
+    {
+      "claim_id": "shufersal-base",
+      "claim": "Shufersal online base URL used by open_shufersal and as the search base.",
+      "source_url": "https://www.shufersal.co.il/online/he/",
+      "raw_snippet": "og:url\" content=\"https://www.shufersal.co.il/online/he/\"",
+      "fetched_at": "2026-11-29T18:49:16Z",
+      "appears_in": [
+        "src/config.ts"
+      ]
+    },
+    {
+      "claim_id": "search-endpoint",
+      "claim": "GET {base}search/results?q=&limit= with accept: application/json and x-requested-with: XMLHttpRequest returns JSON with a results[] array (HTTP 200, no login needed).",
+      "source_url": "https://www.shufersal.co.il/online/he/search/results?q=%D7%97%D7%9C%D7%91&limit=2",
+      "raw_snippet": "{\"results\":[{\"code\":\"P_522319\",\"name\":\"חלב טרי מהגולן 3%\"",
+      "fetched_at": "2026-11-29T18:49:16Z",
+      "appears_in": [
+        "src/tools/search-shufersal.ts"
+      ]
+    },
+    {
+      "claim_id": "search-selling-method",
+      "claim": "Search results carry sellingMethod.code, which add_to_shufersal_cart takes.",
+      "source_url": "https://www.shufersal.co.il/online/he/search/results?q=%D7%97%D7%9C%D7%91&limit=2",
+      "raw_snippet": "\"sellingMethod\":{\"code\":\"BY_UNIT\"",
+      "fetched_at": "2026-11-29T18:49:16Z",
+      "appears_in": [
+        "src/tools/search-shufersal.ts",
+        "src/tools/add-to-shufersal-cart.ts"
+      ]
+    },
+    {
+      "claim_id": "search-unit",
+      "claim": "Search results carry unitDescription.",
+      "source_url": "https://www.shufersal.co.il/online/he/search/results?q=%D7%97%D7%9C%D7%91&limit=2",
+      "raw_snippet": "\"unitDescription\":\"1 ליטר\"",
+      "fetched_at": "2026-11-29T18:49:16Z",
+      "appears_in": [
+        "src/tools/search-shufersal.ts"
+      ]
+    },
+    {
+      "claim_id": "search-category",
+      "claim": "Search results carry secondLevelCategory.",
+      "source_url": "https://www.shufersal.co.il/online/he/search/results?q=%D7%97%D7%9C%D7%91&limit=2",
+      "raw_snippet": "\"secondLevelCategory\":\"מוצרים בפיקוח\"",
+      "fetched_at": "2026-11-29T18:49:16Z",
+      "appears_in": [
+        "src/tools/search-shufersal.ts"
+      ]
+    },
+    {
+      "claim_id": "search-brand",
+      "claim": "Search results carry brandName.",
+      "source_url": "https://www.shufersal.co.il/online/he/search/results?q=%D7%97%D7%9C%D7%91&limit=2",
+      "raw_snippet": "\"brandName\":\"מחלבות רמת הגולן\"",
+      "fetched_at": "2026-11-29T18:49:16Z",
+      "appears_in": [
+        "src/tools/search-shufersal.ts"
+      ]
+    },
+    {
+      "claim_id": "upstream-author",
+      "claim": "Original author.",
+      "source_url": "https://github.com/matipojo",
+      "raw_snippet": "<title>matipojo (Mati Horowitz) · GitHub</title>",
+      "fetched_at": "2026-11-29T18:49:16Z",
+      "appears_in": [
+        "README.md",
+        "package.json"
+      ]
+    },
+    {
+      "claim_id": "upstream-repo",
+      "claim": "Upstream repository.",
+      "source_url": "https://github.com/matipojo/shufersal-mcp",
+      "raw_snippet": "<title>GitHub - matipojo/shufersal-mcp · GitHub</title>",
+      "fetched_at": "2026-11-29T18:49:16Z",
+      "appears_in": [
+        "README.md"
+      ]
+    },
+    {
+      "claim_id": "upstream-issue-4",
+      "claim": "Issue opened upstream about the unpublished npm package.",
+      "source_url": "https://github.com/matipojo/shufersal-mcp/issues/4",
+      "raw_snippet": "<title>Install command broken: npm package mcp-server-shufersal has no published versions · Issue #4 · matipojo/shufersal-mcp · GitHub</title>",
+      "fetched_at": "2026-11-29T18:49:16Z",
+      "appears_in": [
+        "README.md"
+      ]
+    },
+    {
+      "claim_id": "puppeteer-base",
+      "claim": "browser.ts is based on the archived MCP puppeteer server.",
+      "source_url": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/puppeteer",
+      "raw_snippet": "<title>servers-archived/src/puppeteer at main · modelcontextprotocol/servers-archived · GitHub</title>",
+      "fetched_at": "2026-11-29T18:49:16Z",
+      "appears_in": [
+        "src/browser.ts"
+      ]
+    },
+    {
+      "claim_id": "npm-package",
+      "claim": "Published on npm as @skills-il/shufersal-mcp (npmjs.com serves a Cloudflare challenge to curl; snippet is from https://registry.npmjs.org/@skills-il%2fshufersal-mcp).",
+      "source_url": "https://www.npmjs.com/package/@skills-il/shufersal-mcp",
+      "raw_snippet": "{\"_id\":\"@skills-il/shufersal-mcp\",\"name\":\"@skills-il/shufersal-mcp\",\"dist-tags\":{\"latest\":\"0.1.0\"}",
+      "fetched_at": "2026-11-29T18:49:16Z",
+      "appears_in": [
+        "README.md"
+      ]
+    },
+    {
+      "claim_id": "puppeteer-ok-method",
+      "claim": "In Puppeteer, HTTPResponse.ok() is a method (true for status 200-299), and page.goto resolves to null for about:blank or same-URL hash changes. `response?.ok` without calling it is always truthy.",
+      "source_url": "https://github.com/puppeteer/puppeteer/blob/main/docs/api/puppeteer.httpresponse.ok.md",
+      "raw_snippet": "ok(): boolean;",
+      "fetched_at": "2026-11-29T18:49:16Z",
+      "appears_in": [
+        "src/tools/read-webpage-content.ts",
+        "src/tools/open-shufersal.ts"
+      ]
+    }
+  ]
+}

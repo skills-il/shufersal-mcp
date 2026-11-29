@@ -15,14 +15,25 @@ export const registerReadWebpageContentTool = (server: McpServer) => {
         },
         async ({ url }: { url: string }) => {
             try {
+                // Only fetch public web pages, never file:// or other schemes.
+                let parsed: URL;
+                try { parsed = new URL(url); } catch { parsed = new URL("invalid:"); }
+                if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+                    return {
+                        content: [{ type: "text", text: `Only http(s) URLs are supported, got: ${url}` }],
+                        isError: true,
+                    };
+                }
                 const page = await ensureBrowser();
                 const response = await page.goto(url, { waitUntil: "domcontentloaded" });
 
-                if (!response?.ok) {
+                // goto() resolves to null for about:blank and same-URL hash changes;
+                // the page itself is still readable then. ok() is a method in Puppeteer.
+                if (response && !response.ok()) {
                     return {
                         content: [{
                             type: "text",
-                            text: `Failed to navigate to ${url}. Status: ${response?.status()}`,
+                            text: `Failed to load ${url}. HTTP status: ${response.status()} ${response.statusText()}`.trim(),
                         }],
                         isError: true,
                     };
